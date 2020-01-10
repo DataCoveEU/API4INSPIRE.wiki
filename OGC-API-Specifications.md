@@ -9,6 +9,8 @@ The following standards and specifications are of relevance for the development 
 
 **OGC GeoJSON Encoding Standard**: https://docs.opengeospatial.org/is/14-055r2/14-055r2.html
 
+**OGC API Hackathon  https://www.opengeospatial.org/projects/initiatives/oapihackathon19
+
 ## INSPIRE
 
 **Repository for action 2017.2 on alternative encodings**: https://github.com/INSPIRE-MIF/2017.2
