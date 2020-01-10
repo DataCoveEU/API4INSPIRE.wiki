@@ -6,10 +6,9 @@ The following standards and specifications are of relevance for the development 
 
 **OGC Web API Guidelines**: https://github.com/opengeospatial/OGC-Web-API-Guidelines
 
-
 **OGC GeoJSON Encoding Standard**: https://docs.opengeospatial.org/is/14-055r2/14-055r2.html
 
-**OGC API Hackathon  https://www.opengeospatial.org/projects/initiatives/oapihackathon19
+**OGC API Hackathon**: https://www.opengeospatial.org/projects/initiatives/oapihackathon19
 
 ## INSPIRE
 
