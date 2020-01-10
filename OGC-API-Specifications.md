@@ -17,3 +17,5 @@ The following standards and specifications are of relevance for the development 
 ## Other
 
 **GDAL Support for OGC API - Features**: https://gdal.org/drivers/vector/oapif.html
+
+**Simple Features GeoJSON Java**: https://github.com/ngageoint/simple-features-geojson-java
