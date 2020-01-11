@@ -6,6 +6,8 @@ The following standards and specifications are of relevance for the development 
 
 **OGC Web API Guidelines**: https://github.com/opengeospatial/OGC-Web-API-Guidelines
 
+**Geography Markup Language (GML) simple features profile (with Corrigendum) (10-100r3)**: http://portal.opengeospatial.org/files/?artifact_id=42729
+
 **OGC GeoJSON Encoding Standard**: https://docs.opengeospatial.org/is/14-055r2/14-055r2.html
 
 **OGC API Hackathon**: https://www.opengeospatial.org/projects/initiatives/oapihackathon19
