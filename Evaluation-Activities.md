@@ -1,9 +1,9 @@
 
 ## User Aspects
 
-* KIT / Prof Abeck
+* KIT / Prof Abeck  
   SummerSchool / Hackathon with students
-* LUBW + Others
+* LUBW + Others  
   Workshop
 * Webinar
 
