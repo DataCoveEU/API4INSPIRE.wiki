@@ -1,3 +1,4 @@
+This should also be put on the Confluence.
 
 ## User Aspects
 
@@ -7,6 +8,8 @@
   Workshop with the users of our data providers
 * Webinar  
   What would be the target audience?
+* Foss4G  
+  https://2020.europe.foss4g.org/
 
 
 ## Deployment Aspects
