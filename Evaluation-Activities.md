@@ -5,7 +5,7 @@
   SummerSchool / Hackathon with students
 * LUBW + Others  
   Workshop with the users of our data providers
-* Webinar
+* Webinar  
   What would be the target audience?
 
 
