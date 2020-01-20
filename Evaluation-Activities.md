@@ -12,11 +12,11 @@ This should also be put on the Confluence.
   https://2020.europe.foss4g.org/
 
 
-## Deployment Aspects
+## Development Aspects
 This aspects is well covered by the developments of AC
 
 
-## Development Aspects
+## Deployment Aspects
 * Some form of Data Provider Clinics?
 * Workshops with people of our data providers?
 
