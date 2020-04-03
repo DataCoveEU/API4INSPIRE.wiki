@@ -20,7 +20,7 @@ SensorThings API provides access to up-to-date measurement information that is:
 This means that data from the API can be easily viewed using a normal Web Browser. One can simply navigate from one object to the next by clicking the URLs provided within the data.
 
 For more information, please see the following sections:
-* Data Model
+* [Data Model](https://github.com/DataCoveEU/API4INSPIRE/wiki/STA-Data-Model)
 * Basic Requests
 * Tailoring Requests
 
