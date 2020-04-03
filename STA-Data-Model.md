@@ -7,3 +7,7 @@ In order to understand the SensorThings API, it is essential to understand the u
 * **ObservedProperties**: The ObservedProperties describe what is being measured by a Sensor at a specific Location.
 * **Observations**: A single measurement value. Information on what ObservedProperty was measured with which type of Sensor is provided by the Datastream to which this Observation is linked; the object on which the measurement was performed is provided by the FeatureOfInterest of this Observation.
 * **FeaturesOfInterest**: the FeatureOfInterest is the object on which the measurement was performed.
+
+![SensorThings API Data Model](https://github.com/DataCoveEU/API4INSPIRE/raw/master/STA%20Documentation/DataModel.png)
+
+https://github.com/DataCoveEU/API4INSPIRE/raw/master/STA%20Documentation/DataModel.png
