@@ -21,6 +21,6 @@ This means that data from the API can be easily viewed using a normal Web Browse
 
 For more information, please see the following sections:
 * [Data Model](https://github.com/DataCoveEU/API4INSPIRE/wiki/STA-Data-Model)
-* Basic Requests
-* Tailoring Requests
+* [Basic Requests](https://github.com/DataCoveEU/API4INSPIRE/wiki/STA-Basic-Requests)
+* [Tailoring Requests](https://github.com/DataCoveEU/API4INSPIRE/wiki/STA-Tailoring-Requests)
 
