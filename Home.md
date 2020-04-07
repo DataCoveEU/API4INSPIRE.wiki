@@ -23,6 +23,7 @@ For more information, please see the following sections:
 * [Data Model](https://github.com/DataCoveEU/API4INSPIRE/wiki/STA-Data-Model)
 * [Basic Requests](https://github.com/DataCoveEU/API4INSPIRE/wiki/STA-Basic-Requests)
 * [Tailoring Requests](https://github.com/DataCoveEU/API4INSPIRE/wiki/STA-Tailoring-Requests)
+* [Request Syntax Details](https://github.com/DataCoveEU/API4INSPIRE/wiki/Request-Syntax-Details)
 
 If you're more for a hands-on approach, you can also just start playing with some of our services. Here's the link for near-real-time air quality data:
 * https://airquality-frost.docker01.ilt-dmz.iosb.fraunhofer.de/v1.1
