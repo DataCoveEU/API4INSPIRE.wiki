@@ -1,7 +1,11 @@
-In many cases, the user may wish to custom tailor the response from the SensorThings API so that exactly the required values are returned, greatly reducing overhead. SensorThings API provides the request parameters filter and expand for this purpose.
+There are many ways a user may wish to custom tailor the response from the SensorThings API for various usage types. For this purpose, SensorThings API provides the following request parameters, that are described in more detail in the sections below.
 
-* The **filter** request parameter makes it possible to specify exactly which attributes are to be provided in the response. 
-* The **expand** request parameter makes it possible to create a response returning multiple object types nested within each other.
+* **$top:** specify the maximum number of objects to be returned. The usual default setting for $top is 100.
+* **$skip:** used for paging, skip over the first n records and provide records from the n + 1 on.
+* **$count:** return the total number of objects in the response. The usual default setting for $count is false.
+* **$orderBy:** used to specify that the returned objects should be ordered by a specific attribute, either ascending or descending.
+* **$select:** specify exactly which attributes are to be provided in the response. 
+* **$expand:** create a response returning multiple object types nested within each other.
 
 # Returning Specific Attributes of an Object
 Most applications do not require all attributes provided by the SensorThings API object types. While such as reduction in the breadth of the data may not seem especially relevant pertaining to one individual object, when thousands of objects are requested such reduction through filtering can vastly reduce the volume of data being transferred.
@@ -106,3 +110,26 @@ This request provides the following response:
 Based on this response, we can see that four of the sixteen available Observations have been returned.
 ```
 
+# Sorting Responses
+It is often useful to receive a dataset ordered by a specific attribute. The “orderBy” request parameter is available for this purpose, the response dataset can be ordered in either ascending or descending order by use of “asc” or desc” respectively.
+```
+http://.../Observations?$orderby=phenomenonTime asc
+```
+A useful application of this request parameter is to pair it with “top” to get the latest available observation value for a feature:
+```
+http://.../ FeaturesOfInterest(1)/Observations?$orderby=phenomenonTime desc&$top=1
+```
+# Mixing Request Parameters
+Top-level `$options` are separated with a `&`. 
+
+Within an `$expand`, you use `;` to separate `$options`.
+
+Use `,` to separate items in a `$select` or `$expand`.  
+
+Use `( )` to clearly specify which request parameters apply to which object type
+
+Examples
+
+`$expand=Locations,Datastreams`
+
+`$expand=Locations($select=id,name;$top=1),Datastreams($select=name,id;$top=1)`
