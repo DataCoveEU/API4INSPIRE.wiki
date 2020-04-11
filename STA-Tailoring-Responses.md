@@ -9,14 +9,18 @@ There are many ways a user may wish to custom tailor the response from the Senso
 
 Parameters are separated using the `&` character and each request parameter can appear only once, unless used inside the $expand parameter.
 
-# Returning Specific Attributes of an Object
+
+## Returning Specific Attributes of an Object
 
 Most applications do not require all attributes provided by the SensorThings API object types. While such as reduction in the breadth of the data may not seem especially relevant pertaining to one individual object, when thousands of objects are requested such reduction through filtering can vastly reduce the volume of data being transferred.
 In the following example, we request all Things from the API, but wish to reduce the individual objects to their identifier and description. The request for this is as follows:
+
 ```
-http://server.de/SensorThingsService/v1.0/Things?$select=@iot.id,description
+http://server.de/FROST-Server/v1.0/Things?$select=@iot.id,description
 ```
+
 This request provides a list of all Things reduced to the two attributes description and iot.id in the response:
+
 ```
 {
   "value" : [
@@ -32,13 +36,66 @@ This request provides a list of all Things reduced to the two attributes descrip
 }
 ```
 
-# Extending with further Object Types
+
+## Counts
+
+In many use cases, it is important to know how many objects of a specific type are available from the API. While many default deployments do not automatically return this value, setting the request parameter “count” to true enables this functionality. When “$count=true” is appended to the request URL, the response will contain an "@iot.count" attribute providing the total number of objects available from the API data source.
+A closely related request parameter is “top”, that makes it possible to specify the maximum number of objects to be returned in the response. Adding “$top=4” to the request URL will provide a maximum of 4 objects in the response. The following URL specifies that at most 4 Observations are to be returned, together with the total number of Observations available from the API:
+
+```
+http://server.de/FROST-Server/v1.0/Observations?$top=4&$count=true
+```
+
+This request provides the following response:
+
+```
+{
+  "@iot.count" : 16,
+  "@iot.nextLink" : "/FROST-Server/v1.0/Observations?$top=4&$skip=4",
+  "value" : [
+    {
+      "phenomenonTime" : "2016-06-22T13:21:31.144Z",
+      "resultTime" : null,
+      "result" : 1,
+      "@iot.id" : 34,
+      "@iot.selfLink" : "http://.../Observations(34)"
+    }, {
+      …
+    }, {
+      …
+    }, {
+      …
+    }
+  ]
+}
+```
+
+Based on this response, we can see that four of the sixteen available Observations have been returned.
+The “$count” parameter can also be used inside an $expand parameter, for instance, to request the number of Datastreams in a Thing.
+
+
+## Sorting Responses
+
+It is often useful to receive a dataset ordered by a specific attribute. The “orderBy” request parameter is available for this purpose, the response dataset can be ordered in either ascending or descending order by use of “asc” or desc” respectively.
+```
+http://.../Observations?$orderby=phenomenonTime asc
+```
+A useful application of this request parameter is to pair it with “top” to get the latest available observation value for a feature:
+```
+http://.../ FeaturesOfInterest(1)/Observations?$orderby=phenomenonTime desc&$top=1
+```
+
+
+## Extending with further Object Types
 
 In many use cases, one wishes to join together related object types within one request. A common example of this is to provide all Things together with all Datastreams associated with this Thing. Building on the example above, we’d like to add all Datastreams to the reduced Thing description described above. As we are performing this request only for a specific Thing with the identifier 1, the identifier of the Thing is included in the URL. For this purpose, we must add the expand request parameter to the URL from the previous example as follows:
+
 ```
-http://server.de/SensorThingsService/v1.0/Things(1)?$select=@iot.id,description&$expand=Datastreams
+http://server.de/FROST-Server/v1.0/Things(1)?$select=@iot.id,description&$expand=Datastreams
 ```
+
 This request provides the identifier and description of Thing with identifier 1, together with all Datastreams associated with this Thing:
+
 ```
 {
   "description" : "camping lantern",
@@ -61,12 +118,17 @@ This request provides the identifier and description of Thing with identifier 1,
 }
 ```
 
-# More and Less Content
+
+## More and Less Content
+
 As a further step, we only want an overview of the associated Datastreams; we’d like to reduce the content of the returned Datastreams to their identifier and description. This is done by adding the select request parameter for the Datastreams at the end of the URL from the example above:
+
 ```
-http://server.de/SensorThingsService/v1.0/Things(1)?$select=@iot.id,description&$expand=Datastreams($select=@iot.id,description)
+http://server.de/FROST-Server/v1.0/Things(1)?$select=@iot.id,description&$expand=Datastreams($select=@iot.id,description)
 ```
+
 The resulting response provides us with a simple overview of Thing 1 together with the available Datastreams pertaining to this Thing:
+
 ```
 {
   "description" : "camping lantern",
@@ -84,53 +146,65 @@ The resulting response provides us with a simple overview of Thing 1 together wi
 }
 ```
 Inside each expand, all the request parameters can be used, including "expand" itself.
+We could expand the Datastreams in the example above with the result and phenomenonTime of the latest Observation of each Datastream, and the total number of Observations.
 
-# Counts
 
-In many use cases, it is important to know how many objects of a specific type are available from the API. While many default deployments do not automatically return this value, setting the request parameter “count” to true enables this functionality. When “$count=true” is appended to the request URL, the response will contain an "@iot.count" attribute providing the total number of objects available from the API data source.
-A closely related request parameter is “top”, that makes it possible to specify the maximum number of objects to be returned in the response. Adding “$top=4” to the request URL will provide a maximum of 4 objects in the response. The following URL specifies that at most 4 Observations are to be returned, together with the total number of Observations available from the API:
 ```
-http://server.de/SensorThingsService/v1.0/Observations?$top=4&$count=true
+http://server.de/FROST-Server/v1.0/Things(1)
+	?$select=@iot.id,description
+	&$expand=Datastreams(
+		$select=@iot.id,description;
+		$expand=Observations(
+			$select=result,phenomenonTime;
+			$orderby=phenomenonTime desc;
+			$top=1;
+			$count=true
+		)
+	)
 ```
-This request provides the following response:
+
+For clarity, the request example above is split over multiple lines. A real request would be a single line.
+Inside each expand, the request parameters are separated with a `;` character, not with a `&`.
+The resulting response provides us with a simple overview of Thing 1 together with the available Datastreams pertaining to this Thing, and the last Observation for each Datastream:
+
 ```
 {
-  "@iot.count" : 16,
-  "@iot.nextLink" : "/SensorThingsService/v1.0/Observations?$top=4&$skip=4",
-  "value" : [
+  "description" : "camping lantern",
+  "@iot.id" : 17,
+  "Datastreams" : [
     {
-      "phenomenonTime" : "2016-06-22T13:21:31.144Z",
-      "resultTime" : null,
-      "result" : 1,
-      "@iot.id" : 34,
-      "@iot.selfLink" : "http://.../Observations(34)"
-    }, {
-      …
-    }, {
-      …
-    }, {
-      …
+      "description" : "Temperature measurement",
+      "@iot.id" : 19,
+      "Observations": [
+        {
+          "phenomenonTime": "2020-04-10T16:00:00.000Z",
+          "result": 4.6
+        }
+      ],
+      "Observations@iot.count": 11179,
+      "Observations@iot.nextLink": "http://server.de/FROST-Server/v1.1/Datastreams(19)/Observations?$top=1&$skip=1&$select=result,phenomenonTime&$orderby=phenomenonTime+desc&$count=true
+    },
+    {
+      "description" : "Humidity measurement",
+      "@iot.id" : 21,
+      "Observations": [
+        {
+          "phenomenonTime": "2020-04-10T16:00:00.000Z",
+          "result": 40.5
+        }
+      ],
+      "Observations@iot.count": 19938,
+      "Observations@iot.nextLink": "http://server.de/FROST-Server/v1.1/Datastreams(21)/Observations?$top=1&$skip=1&$select=result,phenomenonTime&$orderby=phenomenonTime+desc&$count=true
     }
   ]
 }
 ```
 
-Based on this response, we can see that four of the sixteen available Observations have been returned.
-The “$count” parameter can also be used inside an $expand parameter, for instance, to request the number of Datastreams in a Thing.
+We now see serveral new things in the response:
+* Inside each Datastream there is a field `Observations@iot.count` the holds the total number of Observations for this Datastream.
+* Each Datastream has an `Observations@iot.nextLink` that holds a URL that points to the next Observation in the Datastream.
 
-# Sorting Responses
-
-It is often useful to receive a dataset ordered by a specific attribute. The “orderBy” request parameter is available for this purpose, the response dataset can be ordered in either ascending or descending order by use of “asc” or desc” respectively.
-```
-http://.../Observations?$orderby=phenomenonTime asc
-```
-A useful application of this request parameter is to pair it with “top” to get the latest available observation value for a feature:
-```
-http://.../ FeaturesOfInterest(1)/Observations?$orderby=phenomenonTime desc&$top=1
-```
-
-
-# Mixing Request Parameters
+## Mixing Request Parameters
 
 Top-level `$options` are separated with a `&`. 
 
