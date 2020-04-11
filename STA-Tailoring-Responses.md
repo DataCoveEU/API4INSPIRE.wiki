@@ -7,7 +7,10 @@ There are many ways a user may wish to custom tailor the response from the Senso
 * **$select:** specify exactly which attributes are to be provided in the response. 
 * **$expand:** create a response returning multiple object types nested within each other.
 
+Parameters are separated using the `&` character and each request parameter can appear only once, unless used inside the $expand parameter.
+
 # Returning Specific Attributes of an Object
+
 Most applications do not require all attributes provided by the SensorThings API object types. While such as reduction in the breadth of the data may not seem especially relevant pertaining to one individual object, when thousands of objects are requested such reduction through filtering can vastly reduce the volume of data being transferred.
 In the following example, we request all Things from the API, but wish to reduce the individual objects to their identifier and description. The request for this is as follows:
 ```
@@ -30,6 +33,7 @@ This request provides a list of all Things reduced to the two attributes descrip
 ```
 
 # Extending with further Object Types
+
 In many use cases, one wishes to join together related object types within one request. A common example of this is to provide all Things together with all Datastreams associated with this Thing. Building on the example above, we’d like to add all Datastreams to the reduced Thing description described above. As we are performing this request only for a specific Thing with the identifier 1, the identifier of the Thing is included in the URL. For this purpose, we must add the expand request parameter to the URL from the previous example as follows:
 ```
 http://server.de/SensorThingsService/v1.0/Things(1)?$select=@iot.id,description&$expand=Datastreams
@@ -79,8 +83,10 @@ The resulting response provides us with a simple overview of Thing 1 together wi
   ]
 }
 ```
+Inside each expand, all the request parameters can be used, including "expand" itself.
 
 # Counts
+
 In many use cases, it is important to know how many objects of a specific type are available from the API. While many default deployments do not automatically return this value, setting the request parameter “count” to true enables this functionality. When “$count=true” is appended to the request URL, the response will contain an "@iot.count" attribute providing the total number of objects available from the API data source.
 A closely related request parameter is “top”, that makes it possible to specify the maximum number of objects to be returned in the response. Adding “$top=4” to the request URL will provide a maximum of 4 objects in the response. The following URL specifies that at most 4 Observations are to be returned, together with the total number of Observations available from the API:
 ```
@@ -107,10 +113,13 @@ This request provides the following response:
     }
   ]
 }
-Based on this response, we can see that four of the sixteen available Observations have been returned.
 ```
 
+Based on this response, we can see that four of the sixteen available Observations have been returned.
+The “$count” parameter can also be used inside an $expand parameter, for instance, to request the number of Datastreams in a Thing.
+
 # Sorting Responses
+
 It is often useful to receive a dataset ordered by a specific attribute. The “orderBy” request parameter is available for this purpose, the response dataset can be ordered in either ascending or descending order by use of “asc” or desc” respectively.
 ```
 http://.../Observations?$orderby=phenomenonTime asc
@@ -119,17 +128,18 @@ A useful application of this request parameter is to pair it with “top” to g
 ```
 http://.../ FeaturesOfInterest(1)/Observations?$orderby=phenomenonTime desc&$top=1
 ```
+
+
 # Mixing Request Parameters
+
 Top-level `$options` are separated with a `&`. 
 
-Within an `$expand`, you use `;` to separate `$options`.
+    v1.1/Things?$expand=Locations&$top=1
 
-Use `,` to separate items in a `$select` or `$expand`.  
+Use `,` to separate items in a `$select` or `$expand`.
 
-Use `( )` to clearly specify which request parameters apply to which object type
+    v1.1/Things?$expand=Locations,Datastreams&$top=1
 
-Examples
+Within a `$expand`, you use `;` to separate `$options`. Use `( )` to clearly specify which request parameters apply to which expanded object type
 
-`$expand=Locations,Datastreams`
-
-`$expand=Locations($select=id,name;$top=1),Datastreams($select=name,id;$top=1)`
+    v1.1/Things?$expand=Locations($select=id,name;$top=1),Datastreams($select=name,id;$top=1)&$top=1
