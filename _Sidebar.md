@@ -8,3 +8,4 @@ SensorThings Tutorial
 * [Tailoring Responses](STA-Tailoring-Responses)
 * [Filtering](STA-Filtering)
 * [Expanding](STA-Expanding)
+* [Example Queries](STA-Example-Queries)
