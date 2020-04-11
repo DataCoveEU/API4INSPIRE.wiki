@@ -5,5 +5,6 @@ OGC API-Features
 SensorThings Tutorial
 * [Data Model](STA-Data-Model)
 * [Basic Requests](STA-Basic-Requests)
-* [Filtering](STA-Filtering)
 * [Tailoring Responses](STA-Tailoring-Responses)
+* [Filtering](STA-Filtering)
+* [Filtering](STA-Expanding)
