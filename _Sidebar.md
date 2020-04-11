@@ -7,4 +7,4 @@ SensorThings Tutorial
 * [Basic Requests](STA-Basic-Requests)
 * [Tailoring Responses](STA-Tailoring-Responses)
 * [Filtering](STA-Filtering)
-* [Filtering](STA-Expanding)
+* [Expanding](STA-Expanding)
